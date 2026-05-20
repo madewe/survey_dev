@@ -1,0 +1,17 @@
+{
+  "name": "survey-backend",
+  "version": "1.0.0",
+  "main": "backend.js",
+  "scripts": { 
+    "start": "node backend.js" ,
+    "dev": "nodemon backend.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "mysql2": "^3.9.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

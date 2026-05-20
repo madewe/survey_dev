@@ -1,0 +1,47 @@
+services:
+
+  backend:
+    image: survey-backend
+    build: 
+      context: .
+      dockerfile: ./Dockerfile.backend
+    command: npm run dev
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER}
+      DB_PWD: ${DB_PWD}
+    volumes:
+      - ./fallbackdata:/usr/src/app/fallbackdata
+      - ./backend.js:/usr/src/app/backend.js
+      - /usr/src/app/node_modules
+    depends_on:
+      - db 
+
+  nginx:
+    image: nginx
+    ports:
+      - 8000:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./survey-form.html:/etc/nginx/html/index.html
+      - ./form_submit.js:/etc/nginx/html/form_submit.js
+    depends_on:
+      - backend
+
+  db: 
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PWD}
+      TZ: Europe/Berlin
+    volumes:
+      - mysqldata:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    ports:
+      - 8080:8080
+  
+volumes:
+  mysqldata:

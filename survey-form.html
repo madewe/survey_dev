@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Survey Form</title>
+    
+  </head>
+
+  <body>
+    <h1 id="title">Datenerhebung</h1>
+    <p id="description">Diese kleine Umfrage ist eine Investition in unsere Zukunft!</p>
+
+    <form id="survey-form">
+      <fieldset>
+        <legend>Personendaten</legend>
+        <label for="name" id="name-label">Name</label>
+        <input required id="name" type="text" placeholder="Jane Doe">
+        <label for="email" id="email-label">Email</label>
+        <input required id="email" type="email" placeholder="jane@doe.cc">
+        <label for="nummer" id="nummer-label">Nummer</label>
+        <input id="nummer" type="nummer" min="10" max="100" placeholder="42">
+      </fieldset>
+      <fieldset>
+        <legend>Schuhgröße</legend>
+        <select id="dropdown">
+          <option value="riesig">riesig</option>
+          <option value="gross">groß</option>
+          <option value="klein">klein</option>
+          <option value="mini">mini</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Bevorzugte Mediennutzung</legend>
+        <input type="radio" id="radio" name="medien" value="radio">
+        <label for="radio">Radio</label>
+        <input type="radio" id="tv" name="medien" value="tv">
+        <label for="tv">Fernsehen</label>
+        <input type="radio" id="cbfunk" name="medien" value="cbfunk">
+        <label for="cbfunk">CB-Funk</label>
+        <input type="radio" id="kein" name="medien" value="kein">
+        <label for="kein">keine Nutzung</label>
+      </fieldset>
+      <fieldset>
+        <legend>Wünsch Dir was</legend>
+        <input type="checkbox" id="blumenstrauss" value="blumenstrauss" name="wuensche">
+        <label for="blumenstrauss">Blumenstrauß</label><br>
+        <input type="checkbox" id="diskokugel" value="diskokugel" name="wuensche">
+        <label for="diskokugel">Diskokugel</label><br>
+        <input type="checkbox" id="goldkette" value="goldkette" name="wuensche">
+        <label for="goldkette">Goldkette</label><br>
+        <input type="checkbox" id="lassie" value="lassie" name="wuensche">
+        <label for="lassie">Lassie</label><br>
+        <input type="checkbox" id="bungee" value="bungee" name="wuensche">
+        <label for="bungee">Bungeejump</label><br>
+        <input type="checkbox" id="gingerhair" value="gingerhair" name="wuensche">
+        <label for="gingerhair">Ginger Hair</label><br>
+        <input type="checkbox" id="pcknick" value="picknick" name="wuensche">
+        <label for="picknick">Picknick</label><br>
+        <input type="checkbox" id="herrnhut" value="herrnhut" name="wuensche">
+        <label for="herrnhut">Herrnhuter Stern</label><br>
+        <fieldset>
+          <legend>Mitteilungsbox</legend>
+          <textarea name="rest" rows="3" cols="40" placeholder="Bitte den ganzen Rest hier hinein"></textarea>
+        </fieldset>
+        <button type="submit" id="submit" method="POST">Abschicken</button>
+    </form>
+    <script src="./form_submit.js"></script>
+  </body>
+</html>
+
